@@ -183,7 +183,8 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
     <ul>
       <li><span class="chip human">👤</span> メモ外の決定を仕分ける<small>実装が設計メモに無くて自分で決めたこと。受け入れ(反映先を指定)/ 差し戻し / 裁定へ</small></li>
       <li><span class="chip human">👤</span> 捨てた選択肢を選ぶ<small>候補は自分の発言から機械が転記済み</small></li>
-      <li><span class="chip human">👤</span> 理解レベルと領域を確定する<small>ドメインオーナー。著者の自己申告では決めない</small></li>
+      <li><span class="chip human">👤</span> 理解レベルを確定する<small>ドメインオーナー。著者の自己申告では決めない</small></li>
+      <li><span class="chip human">👤</span> 触る領域を確定する<small>ドメインオーナー。機械が diff から仮決めしたものを見て</small></li>
       <li><span class="chip human">👤</span> 地図の初版を検収する<small>その領域に初めて触るPRだけ</small></li>
     </ul>
   </div>
@@ -253,7 +254,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
     <div class="stage">PR作成</div>
     <div class="cell b"><span class="lbl">従来</span>説明が薄い。またはAIの冗長な長文。レビュアーは文脈ゼロから読む。</div>
     <div class="cell a"><span class="lbl">導入後</span>機械が下書きし、どこをどの深さで読むか(行/構造/契約)を提案する。
-      <div class="chips"><span class="chip skill">/pr-guide</span><span class="chip skill">/update-map</span><span class="chip human">👤 仕分け・選別・確定・検収</span></div>
+      <div class="chips"><span class="chip skill">/pr-guide</span><span class="chip skill">/update-map</span><span class="chip human">👤 選別・確定・検収</span></div>
       <details><summary>もう少し</summary><div class="more"><ul>
         <li>「捨てた選択肢」はAIが生成しない。著者本人の発言の転記だけ。選ぶのは著者</li>
         <li>PRに載せるのは裁定が要るものだけ。受け入れたメモ外の決定はコードのコメントか地図に反映され、差分として現れる</li>
@@ -357,7 +358,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 </details>
 
 <footer>
-  <p>基準本文とスキル6本: <a href="https://github.com/HawkClaws/agent-first-dev-standard">agent-first-dev-standard</a>(v0.46)。この1枚は導入判断用の要約で、正確な定義は基準本文が優先。</p>
+  <p>基準本文とスキル6本: <a href="https://github.com/HawkClaws/agent-first-dev-standard">agent-first-dev-standard</a>(v0.47)。この1枚は導入判断用の要約で、正確な定義は基準本文が優先。</p>
   <p>この基準自身の改訂も、提案を反証専任のAIに攻めさせて生き残ったものだけを採っている。採らなかった案は反証つきで CHANGELOG に残る。実測の無い効果は主張しない。上の2本の長さが同じなのはそのため。</p>
 </footer>
 

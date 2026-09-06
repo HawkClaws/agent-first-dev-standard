@@ -32,19 +32,20 @@ flowchart TD
     dl -.実装と並列.-> g2b
   end
 
-  wait(["実装の完了待ち → 継続呼び出し(判断ゼロ)"])
+  wait(["実装の完了待ち → 継続呼び出し(規模超過時を除き判断ゼロ)"])
 
   subgraph C["継続呼び出し(機械)"]
     direction TB
     done["完了確認(結合テストの有無・結果。規模超過なら停止1へ戻る)"]:::machine
     area["領域の仮決め(diff から)"]:::machine
     um1["/update-map 初版生成(領域の初回のみ)"]:::machine
-    cc["メモ外の決定の列挙(完了報告から転記)・/crosscheck 自動版テストコードの実行"]:::machine
+    ex["/crosscheck 自動版テストコードの実行(判定が自動版のとき)"]:::machine
+    cc["メモ外の決定の列挙(完了報告から転記)"]:::machine
     out["出力との突き合わせ(計測・集計系のみ)"]:::machine
     pg["/pr-guide 機械記入欄の下書き"]:::machine
     um2["/update-map 地図の更新をPRに同梱(契約等を変えた場合)"]:::machine
     fr["/first-review AI一次レビュー(別セッション。出力はファイル、戻り値はパスのみ)"]:::machine
-    done --> area --> um1 --> cc --> out --> pg --> um2 --> fr
+    done --> ex --> area --> um1 --> cc --> out --> pg --> um2 --> fr
   end
 
   subgraph S2["停止2: PR確認(提示順を守る。記録が済むまで first-review を開かない)"]
@@ -57,15 +58,15 @@ flowchart TD
     g5["👤 理解レベルの確定(裁定なしの場合)"]:::human
     g6["👤 触る領域の確定"]:::human
     g7["👤 地図の初版を検収(初回のみ)"]:::human
-    open["first-review の出力を開示"]:::machine
+    open["first-review の出力を開示 → 構成化の案の採否(著者の申告)"]:::machine
     post["受け入れの転記・差し戻しの修正・PR欄の再生成・欄の突き合わせ検査"]:::machine
     rd --> sp --> g3 --> bd --> g4 --> g5 --> g6 --> g7 --> open --> post
   end
 
-  subgraph R["人間レビュー(独立照合をやる場合のみ)"]
+  subgraph R["人間レビュー(独立照合をやる場合、または「裁定へ」があるとき)"]
     direction TB
     mt["/crosscheck 人間版の突き合わせ"]:::machine
-    g8["👤 食い違いの裁定(仕様の持ち主。「裁定へ」の決定も)"]:::human
+    g8["👤 食い違いの裁定(仕様の持ち主。「裁定へ」の決定も——不可逆系でなくても)"]:::human
     wb["裁定の書き戻し(仕様・テスト・地図)"]:::machine
     g9["👤 理解レベルの確定(裁定後。上と同じゲート)"]:::human
     mt --> g8 --> wb --> g9
