@@ -1,0 +1,29 @@
+name: skills 出荷条件の検査
+
+# 検証条件(リポジトリのルート)ではなく、出荷条件(README の cp 手順どおりに
+# `.claude/skills/` へコピーした先)で回す。v0.40 の事故の再発防止。
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skills/**'
+      - '.github/workflows/skills-clean-room.yml'
+      - '.github/scripts/check_skills_clean_room.py'
+  pull_request:
+    paths:
+      - 'skills/**'
+      - '.github/workflows/skills-clean-room.yml'
+      - '.github/scripts/check_skills_clean_room.py'
+  workflow_dispatch:
+
+jobs:
+  clean-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - run: python3 .github/scripts/check_skills_clean_room.py
