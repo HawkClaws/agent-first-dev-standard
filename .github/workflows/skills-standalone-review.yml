@@ -1,0 +1,51 @@
+name: skills 単体実行可否レビュー
+
+# 決定論検査(skills-clean-room.yml)が拾うのは機械的に判定できる部分だけ。
+# ここで見たいのは、リンクが1本も無くても手順書が「本文が失われた前提」に
+# 依存していて、コピー先の利用者には実行できない、という文意の問題である。
+#
+# このファイルは意図的に薄い。Claude GitHub App は workflow ファイルを
+# push できない(action の設計上の制限)ので、繰り返し手を入れたい部分——
+# クリーンルームの作り方と判定プロンプト——は Claude が push できる
+# 通常のファイルに出してある。ここを変えるのは人間の仕事。
+#
+# サブスク枠を食うため workflow_dispatch のみ。
+on:
+  workflow_dispatch:
+
+jobs:
+  standalone-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: クリーンルームを作る
+        run: bash .github/scripts/build_clean_room.sh
+
+      # プロンプトは .github/prompts/ の実体をそのまま渡す。
+      # 区切りは衝突しない乱数にする。
+      - name: プロンプトを読む
+        id: prompt
+        run: |
+          set -euo pipefail
+          d="EOF_$(openssl rand -hex 8)"
+          {
+            printf 'text<<%s\n' "$d"
+            cat .github/prompts/skills-standalone-review.md
+            printf '\n%s\n' "$d"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: |
+            --max-turns 40
+            --allowedTools Read,Glob,Grep,Bash
+            --disallowedTools Edit,Write,NotebookEdit,WebSearch,WebFetch
