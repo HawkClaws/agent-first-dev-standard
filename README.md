@@ -150,6 +150,8 @@ cp -r skills/flow skills/design-memo skills/crosscheck skills/pr-guide skills/fi
 
 実務側の報告として、「全員が1行も手で書かない」チームの1年間([木村健一郎, 2026-08](https://speakerdeck.com/kenichirokimura/embedding-ai-driven-development-into-your-team))は、生成コードの説明責任を指示した人間に置く点・レビューを設計判断へ寄せる点・役割ごとにエージェントを分割する点で本基準と同じ形に収束している。同報告の「手で書く前に疑う順番」([§8](standard.md#s8))・「途中参加者の合流を検査に使う」([§11](standard.md#s11))・「手順書自体の肥大化」([§7](standard.md#s7))は本基準に取り込んだ。定量評価ではない。
 
+権限を実際に AI レビューへ移した自社報告として、[Anthropic(2026-07)](https://claude.com/blog/how-anthropic-secures-its-ai-native-software-development-lifecycle)はコードベースをリスクで階層化し自動承認をリスク加重で抜き取り監査する仕組みを、[Cloudflare(2026-04)](https://blog.cloudflare.com/ai-code-review/)は変更量とセキュリティ系パスによる決定論のレビュー段分けを公開している。本基準の「Level 3 を不可逆系検出の床にする」([§2](standard.md#s2))・「外した後の抜き取りと却下の記録」([§7](standard.md#s7))はここから取った。どちらも対照群の無い自社報告で、階層の判定基準(Anthropic)と false positive 率(Cloudflare)は非公開。
+
 コードの性質に応じて**理解の深さを段階化**した公開基準は、これらにも政府系ガイドラインにも確認できていない。関連研究として、リスクに応じて監督形態を段階化する [Graduated Human Oversight(arXiv:2606.22484)](https://arxiv.org/pdf/2606.22484) がある(軸が異なる)。「無い」ことの証明はできないので、既存の類似基準をご存知であればissueで教えてほしい。
 
 ## Contributing
@@ -163,7 +165,7 @@ issue / PR 歓迎です。ただし、特定の組織・プロダクトが識別
 ### 帰属の書き方(例)
 
 - **社内ドキュメントに取り込む場合**
-  > 本ドキュメントは「エージェント前提開発基準」(HawkClaws, CC BY 4.0) v0.47 に準拠しています。
+  > 本ドキュメントは「エージェント前提開発基準」(HawkClaws, CC BY 4.0) v0.48 に準拠しています。
   > https://github.com/HawkClaws/agent-first-dev-standard
 
   版を明記すると、こちらの改訂への追従を意識的に判断できます(→ [このリポジトリの範囲](#このリポジトリの範囲))。
