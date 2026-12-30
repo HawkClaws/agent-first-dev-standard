@@ -17,11 +17,14 @@ concurrency:
 
 jobs:
   claude:
+    # 公開リポジトリなので、起動できるのはオーナーだけにする(部外者・bot の @claude では動かさない)
     if: |
-      contains(github.event.comment.body, '@claude') ||
-      contains(github.event.review.body, '@claude') ||
-      contains(github.event.issue.body, '@claude') ||
-      contains(github.event.issue.title, '@claude')
+      github.actor == 'HawkClaws' && (
+        contains(github.event.comment.body, '@claude') ||
+        contains(github.event.review.body, '@claude') ||
+        contains(github.event.issue.body, '@claude') ||
+        contains(github.event.issue.title, '@claude')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
